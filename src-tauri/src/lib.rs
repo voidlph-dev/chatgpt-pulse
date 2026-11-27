@@ -1014,7 +1014,7 @@ fn sampler(app: tauri::AppHandle) {
                         // files appear. Pinning selects the detail, not the reader set.
                         let mut tracked: Vec<String> = readers
                             .iter()
-                            .filter(|(_, reader)| reader.known_open())
+                            .filter(|(id, reader)| reader.known_open() || reader.is_loading() && logs::resolve(&state.log_root, id).is_ok())
                             .map(|(id, _)| id.clone())
                             .collect();
                         tracked.sort();

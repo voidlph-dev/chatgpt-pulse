@@ -91,6 +91,12 @@ pub fn detail(
     if let Some(row) = chosen.and_then(|id| samples.iter().find(|(key, _)| key == id)) {
         return row.1.clone();
     }
+    if automatic {
+        if let Some((_, pending)) = samples.iter().find(|(id,s)| Some(id.as_str())==current && s.state=="loading")
+            .or_else(||samples.iter().find(|(_,s)|s.state=="loading")) {
+            return pending.clone();
+        }
+    }
     if !automatic {
         if let Some(id) = current {
             return Sample {
@@ -118,6 +124,15 @@ pub fn detail(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn loading_new_work_keeps_its_identity_until_replay_finishes() {
+        let mut loading=s("aaaa.jsonl","loading",0);loading.1.output_tokens=None;
+        let selected=detail(&[loading.clone()],None,true,None);
+        assert_eq!(selected.log_id.as_deref(),Some("aaaa.jsonl"));
+        assert_eq!(selected.state,"loading");assert!(selected.output_tokens.is_none());
+        let active=s("bbbb.jsonl","running",crate::data::now());
+        assert_eq!(detail(&[loading,active],Some("aaaa.jsonl"),true,None).log_id.as_deref(),Some("bbbb.jsonl"));
+    }
     #[test]
     fn unreadable_candidates_without_a_known_open_task_are_not_reported_as_idle() {
         let rows = vec![s("aaaa.jsonl", "unavailable", 0)];

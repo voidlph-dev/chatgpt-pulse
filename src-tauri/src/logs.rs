@@ -276,6 +276,9 @@ fn internal_review(path: &Path) -> bool {
     header.kind.as_deref() == Some("session_meta") && header.internal_review
 }
 pub fn list(root: &Path) -> Result<Vec<LogFile>, String> {
+    list_with_scan_hook(root, |_| {})
+}
+fn list_with_scan_hook(root: &Path, mut before_read: impl FnMut(&Path)) -> Result<Vec<LogFile>, String> {
     if !root.exists() {
         return Ok(vec![]);
     }
@@ -283,13 +286,27 @@ pub fn list(root: &Path) -> Result<Vec<LogFile>, String> {
     let mut out = vec![];
     let mut visited = 0;
     while let Some((dir, depth)) = stack.pop() {
-        for item in fs::read_dir(dir).map_err(|_| "无法列出本地会话日志")? {
+        before_read(&dir);
+        let entries = match fs::read_dir(&dir) {
+            Ok(entries) => entries,
+            Err(error) if depth > 0 && error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(_) => return Err("无法列出本地会话日志".into()),
+        };
+        for item in entries {
             visited += 1;
             if visited > 50_000 {
                 return Err("日志目录条目过多，请缩减后重试".into());
             }
-            let item = item.map_err(|_| "无法读取日志目录")?;
-            let kind = item.file_type().map_err(|_| "无法读取日志元数据")?;
+            let item = match item {
+                Ok(item) => item,
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+                Err(_) => return Err("无法读取日志目录".into()),
+            };
+            let kind = match item.file_type() {
+                Ok(kind) => kind,
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+                Err(_) => return Err("无法读取日志元数据".into()),
+            };
             if kind.is_symlink() {
                 continue;
             }
@@ -2122,6 +2139,21 @@ mod tests {
 #[cfg(test)]
 mod nested_discovery_tests {
     use super::*;
+    #[test]
+    fn disappearing_subdirectory_does_not_hide_a_new_work_log() {
+        let root = std::env::temp_dir().join(format!("pulse-discovery-race-{}-{}",std::process::id(),crate::data::now()));
+        fs::create_dir_all(root.join("2026/11/27")).unwrap();
+        fs::create_dir_all(root.join("2026/11/26")).unwrap();
+        fs::write(root.join("2026/11/27/1001.jsonl"),b"{}\n").unwrap();
+        let files = list_with_scan_hook(&root, |dir| {
+            if dir.ends_with("26") { let _ = fs::remove_dir(dir); }
+        }).unwrap();
+        assert!(files.iter().any(|f|f.id=="2026/11/27/1001.jsonl"));
+        fs::write(root.join("2026/11/27/1002.jsonl"),b"{}\n").unwrap();
+        assert!(list(&root).unwrap().iter().any(|f|f.id=="2026/11/27/1002.jsonl"));
+        fs::remove_dir_all(root).unwrap();
+    }
+
     #[test]
     fn date_subdirectory_ids_are_portable_and_resolve_back_to_the_same_file() {
         let root = std::env::temp_dir().join(format!("pulse-nested-{}-{}", std::process::id(), crate::data::now()));
