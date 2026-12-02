@@ -1,26 +1,46 @@
-# ChatGPT Pulse 0.18.2 · 音乐律动公开测试版
+# ChatGPT Pulse 0.18.5 · 发布说明
 
-新增系统播放音频频谱、空闲人物律动和随机音乐话题。六种频谱可调整样式、配色、疏密、粗细、起伏及响应，支持保存和分享外观方案；工作、点击互动、拖动和勿扰优先。音频默认关闭，仅在本机内存分析，不使用麦克风、不保存或上传声音，也不增加 AI 请求。Work 监测继续使用真实日志上报的 Token。
+仅提供 [最新版下载](https://github.com/voidlph-dev/chatgpt-pulse/releases/latest)，旧版安装包已撤下。
 
 ## 下载
 
-- **Mac**：`ChatGPT-Pulse-0.18.2-mac-universal.dmg`，打开后拖入 Applications；ZIP 是同一应用的备份。
-- **Windows x64**：优先选择 `ChatGPT-Pulse-0.18.2-windows-x64-music-offline-setup.exe`；`music-online-setup.exe` 为较小替代，缺少 WebView2 时需要联网。两个 EXE 只需安装一个。
-- **源码**：`ChatGPT-Pulse-0.18.2-source.zip`；附件完整性见 `SHA256SUMS.txt`，构建来源见 `BUILD_PROVENANCE.json`。
+**Mac 0.18.5 · 新 Work 会话识别修复 / Windows 0.18.5**。两端均从同一修复代码重新构建。
 
-应用无需 Node、Rust、Python 或开发环境。Mac 应用最低 macOS 13.3，音乐采集需 14.2+；Windows 音乐需 Windows 10 1703+。Mac 使用临时签名、未公证，Windows 安装器未签名，下载和首次运行仍可能出现安全提示；请核对来源和校验值，无需关闭系统安全功能。
+| 平台 | 下载 |
+|---|---|
+| Mac · Apple Silicon / Intel | [DMG 安装盘](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-mac-universal.dmg) · [ZIP 备份](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-mac-universal.zip) |
+| Windows x64 | [完整离线版（推荐）](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-windows-x64-music-offline-setup.exe) · [小体积联网版](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-windows-x64-music-online-setup.exe) |
+| 源码与校验 | [0.18.5 源码](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-source.zip) · [SHA-256 清单](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/SHA256SUMS.txt) |
 
-## 升级
+## 本次修复
 
-先退出旧 Pulse，再覆盖安装，无需删除数据库。**Mac 从 0.16.6 升级使用独立的音乐版设置身份，需要重新设置偏好和音频权限；旧版数据保留，不自动导入或删除。** 已使用音乐版的用户保留同身份设置与授权。Windows 按原目录升级。没有自动更新服务，需手动下载。0.16.6 Release 保留供回退。
+修复 Work 日志扫描期间子目录被移走时中断整轮发现的问题；自动跟随保留大日志初次回放的会话标识及读取进度，已有活跃任务仍优先。Mac 构建继续沿用已发布音乐版的应用标识，保留原设置目录。仍依赖兼容日志写入，不读取正文推测状态，不估算 Token，不增加模型请求。
 
-## 本版修复与验收
+Windows 0.18.5 包含本轮共用会话读取修复及此前的退出卡死修复。两种安装器任选其一，完整离线版含 WebView2 组件。
 
-- Mac 修复最小化后被采样器重新打开、音乐版启动检测遗漏及音频退出阻塞风险。
-- 本机 84 项前端、125 项 Rust 测试（另 2 项显式真实输入用例默认忽略）、29 套界面回归通过；真实系统音频、65 秒静音恢复、音乐互动、开关释放、隐藏/最小化、正常退出及多任务验收通过。
-- 合并提交的 Mac/Windows 两组 GitHub 云端检查通过。Windows 云端测试与编译不等于安装器实机验收。
-- **Windows EXE 保持交接验收原字节与原文件名。** 它们已在交付机器安装验收；仓库后来加入的共享窗口维护修复已通过云端编译，但未重新打入这两个 EXE。二进制与源码的对应范围分别记录于构建来源和 Windows 报告。
+## 实机演示
+Mac 应用真实采集，使用隔离模拟日志或生成的测试音源。画面不包含真实聊天；Token 数字不是模型测速。音乐 GIF 由真实 Core Audio 采集驱动，未录制桌面或系统音频文件。
 
-Intel 仅构建，其他 Mac、Windows 10/异机、独立标准用户、硬件切换及真正断网干净系统仍未全面验收。Mac 跨身份自动迁移未实现，本版明确采用重新配置的升级方式。普通聊天及没有兼容本地日志的云端工作不在监测范围内。
+| 麻衣 · 半环频谱 | 洛琪希 · 横条频谱 |
+|---|---|
+| <img src="https://raw.githubusercontent.com/voidlph-dev/chatgpt-pulse/main/docs/media/music-mai-arc-macos.gif" width="420" alt="Mac 麻衣半环频谱实录"> | <img src="https://raw.githubusercontent.com/voidlph-dev/chatgpt-pulse/main/docs/media/music-roxy-bars-macos.gif" width="420" alt="Mac 洛琪希横条频谱实录"> |
 
-现有非商用许可、内部使用附加许可及素材说明保持不变；非官方同人素材的代码许可不授予角色权利或代表官方授权。
+头像互动示例（早期 Mac 实录，模拟日志）：
+
+<img src="https://raw.githubusercontent.com/voidlph-dev/chatgpt-pulse/main/docs/media/avatar-interaction-macos.gif" width="560" alt="Mac 原生头像互动演示，模拟日志">
+
+[查看完整实机演示图集](https://github.com/voidlph-dev/chatgpt-pulse/blob/main/docs/DEMOS.md)
+
+## 验证与边界
+
+本机 131 项 Rust、84 项前端测试通过。Mac 打包程序在隔离数据目录完成启动后新建日志自动识别、精确数字用量、匹配完成和重启不重复展示旧任务的原生回归。GitHub 两端构建、界面回归通过。用户报告的间歇现象未稳定复现，本次修复覆盖可复现的扫描竞态和回放进度问题；不能承诺所有 Work 日志格式均可读取。
+
+本轮没有重新验证真实系统音频、Intel/其他 Mac 或外接音频设备；历史音频实测不能代替本轮结果。Windows 0.18.5 本轮云端验收：云端七项退出场景和离线安装后退出测试通过；联网安装器未单独安装复测，真实音乐、硬件切换、Windows 10、问题原电脑和干净系统仍待验证。
+
+[本轮 Mac 验证](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/MAC_VALIDATION.json) · [Windows 本轮验收](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/WINDOWS_EXIT_FIX_VALIDATION.json) · [两端构建来源](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/BUILD_PROVENANCE.json)
+
+## 安装
+
+退出旧版后安装；Mac 将应用拖到 Applications 覆盖同身份音乐版，保留设置、头像和历史。从 0.16.6 桌面身份升级可能需要重新配置，旧数据仍保留。Windows 安装器重新构建，沿用原安装步骤。
+
+Mac 最低 13.3，音乐采集需 14.2+；Windows 音乐需 10 1703+。Mac 为临时签名、未公证；Windows 未签名，安装与浏览器信誉提示仍可能出现。非商用许可和角色素材边界保持不变。

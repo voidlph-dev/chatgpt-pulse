@@ -41,7 +41,7 @@ Captured from the **0.16.6 Mac desktop application**, using the built-in demo or
 
 ## Downloads and support
 
-Latest downloads: **macOS 0.18.5 new Work discovery fix / Windows 0.18.5**. Downloads are provided through [GitHub Releases](https://github.com/voidlph-dev/chatgpt-pulse/releases/tag/v0.18.5).
+Latest downloads: **macOS 0.18.5 new Work discovery fix / Windows 0.18.5**. Downloads are provided through [GitHub Releases](https://github.com/voidlph-dev/chatgpt-pulse/releases/latest).
 
 | Platform | Package | Verification scope |
 |---|---|---|
@@ -50,6 +50,8 @@ Latest downloads: **macOS 0.18.5 new Work discovery fix / Windows 0.18.5**. Down
 | Windows x64, online | [`ChatGPT-Pulse-0.18.5-windows-x64-music-online-setup.exe`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-windows-x64-music-online-setup.exe) | Smaller alternative; internet needed for missing WebView2 |
 
 Checksums: [SHA256SUMS](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/SHA256SUMS.txt). See the [Windows verification steps](docs/WINDOWS_INSTALL.md#下载与校验).
+
+Only the latest installers are distributed. Older installer downloads have been withdrawn; historical notes remain available.
 
 On macOS, open the DMG and drag the app to Applications. On Windows, install one of the two EXEs. End users do not need Node.js, Rust, Python or a development server. The Mac candidate is ad hoc signed and not notarized; Windows installers are unsigned. Check [Mac installation](docs/MAC_INSTALL.md) or [Windows installation](docs/WINDOWS_INSTALL.md) before testing.
 

@@ -1,18 +1,12 @@
 # 0.18.4 · Windows 退出修复
 
+> 历史记录：本页旧版安装包已撤下，不再提供下载。请前往 [最新版下载](https://github.com/voidlph-dev/chatgpt-pulse/releases/latest)。
+
 Windows 修复开启系统音频时退出卡死、音频快速开关后退出等待的问题。采集在后台释放，窗口继续处理消息；重复退出只执行一次清理，异常驱动最多等待 3 秒。主窗口底部增加“退出软件”，隐藏托盘时仍可退出。关闭主窗口仍表示后台运行。
 
 ## 下载
 
-此页统一提供 Windows 0.18.4 与现有 Mac 0.18.3。Mac 二进制保持原字节，本轮没有重新安装或替换 Mac 程序。Windows 两种安装器任选一种。
-
-- [ChatGPT-Pulse-0.18.4-windows-x64-music-offline-setup.exe](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.4/ChatGPT-Pulse-0.18.4-windows-x64-music-offline-setup.exe)：默认完整离线版，包含微软 WebView2 安装组件。
-- [ChatGPT-Pulse-0.18.4-windows-x64-music-online-setup.exe](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.4/ChatGPT-Pulse-0.18.4-windows-x64-music-online-setup.exe)：小体积联网版，缺少 WebView2 时需联网补齐。
-- [ChatGPT-Pulse-0.18.3-mac-universal.dmg](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.4/ChatGPT-Pulse-0.18.3-mac-universal.dmg)
-- [ChatGPT-Pulse-0.18.3-mac-universal.zip](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.4/ChatGPT-Pulse-0.18.3-mac-universal.zip)
-- [ChatGPT-Pulse-0.18.4-source.zip](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.4/ChatGPT-Pulse-0.18.4-source.zip)
-- [SHA256SUMS.txt](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.4/SHA256SUMS.txt)
-- [Windows 退出验收](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.4/WINDOWS_EXIT_FIX_VALIDATION.json) · [两端构建来源](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.4/BUILD_PROVENANCE.json)
+旧安装包已撤下，仅提供 [最新版下载](https://github.com/voidlph-dev/chatgpt-pulse/releases/latest)。
 
 ## 验证范围
 

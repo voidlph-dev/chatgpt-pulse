@@ -1,20 +1,12 @@
 # 0.16.6 交付与发布清单
 
-2026-10-25。Mac / Windows 已统一为 0.16.6 首个公开测试版本。维护者已决定保留现有角色发布；[v0.16.6](https://github.com/voidlph-dev/chatgpt-pulse/releases/tag/v0.16.6) 已于 2026-10-25 公开预发布。
+> 历史记录：本页旧版安装包已撤下，不再提供下载。请前往 [最新版下载](https://github.com/voidlph-dev/chatgpt-pulse/releases/latest)。
 
-## 附件
+2026-10-25。Mac / Windows 已统一为 0.16.6 首个公开测试版本。维护者已决定保留现有角色发布；v0.16.6 已于 2026-10-25 公开预发布。
 
-| 平台 | 文件 | 说明 |
-|---|---|---|
-| Mac | ChatGPT-Pulse-0.16.6-mac-universal.dmg | 拖入 Applications，最低 macOS 13.3，含 arm64/x86_64 |
-| Mac 备用 | ChatGPT-Pulse-0.16.6-mac-universal.zip | 相同应用的压缩包 |
-| Windows 默认 | ChatGPT-Pulse-0.16.6-windows-x64-setup.exe | 原样保留的完整离线安装器 |
-| Windows 联网 | ChatGPT-Pulse-0.16.6-windows-x64-online-setup.exe | 原样保留的小体积安装器 |
-| 源码 | ChatGPT-Pulse-0.16.6-source.zip | 统一白名单源码，含两平台配置和完整许可 |
+## 下载
 
-所有最终附件列入 [SHA256SUMS](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.16.6/SHA256SUMS)。Windows EXE 与原交接清单核对后原样使用，未在 Mac 上修改、改版本或冒充重新构建。
-
-2026-10-27 下载复核：两个 Windows EXE 均完成公开地址的整包下载，实际大小及 SHA-256 与 Release API、SHA256SUMS 一致。后续可按 [贡献与验证](../CONTRIBUTING.md) 手动运行 `scripts/verify-downloads.py` 复核；不表示干净 Windows 安装验收已通过。
+旧安装包已撤下，仅提供 [最新版下载](https://github.com/voidlph-dev/chatgpt-pulse/releases/latest)。
 
 ## 已执行
 

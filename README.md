@@ -57,7 +57,7 @@ Mac 0.18.5 修复新 Work 会话扫描竞态和大日志加载进度丢失。当
 
 ## 安装与使用
 
-最新下载：**Mac 0.18.5 新会话发现修复 / Windows 0.18.5**：从 [GitHub Releases](https://github.com/voidlph-dev/chatgpt-pulse/releases/tag/v0.18.5) 下载适合你系统的安装包。
+最新下载：**Mac 0.18.5 新会话发现修复 / Windows 0.18.5**：从 [GitHub Releases](https://github.com/voidlph-dev/chatgpt-pulse/releases/latest) 下载适合你系统的安装包。
 
 | 下载文件 | 用途 |
 |---|---|
@@ -65,6 +65,8 @@ Mac 0.18.5 修复新 Work 会话扫描竞态和大日志加载进度丢失。当
 | [`ChatGPT-Pulse-0.18.5-windows-x64-music-offline-setup.exe`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-windows-x64-music-offline-setup.exe) | Windows 默认完整离线安装器，包含微软 WebView2 安装组件 |
 | [`ChatGPT-Pulse-0.18.5-windows-x64-music-online-setup.exe`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-windows-x64-music-online-setup.exe) | Windows 小体积联网版，缺少 WebView2 时需联网下载 |
 | [`ChatGPT-Pulse-0.18.5-source.zip`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-source.zip) | 两平台统一源码，不含开发工具、个人日志和数据库 |
+
+只提供最新版安装包，旧版下载已撤下；历史记录保留。
 
 使用者无需 Node、Rust、Python 或开发服务器。Mac 步骤见 [Mac 安装说明](docs/MAC_INSTALL.md)，Windows 两个安装器任选其一，见 [Windows 使用说明](docs/WINDOWS_INSTALL.md)。Windows EXE 未签名，可能出现发布者未知提示；无需关闭系统安全功能。下载后可按 [`SHA256SUMS`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/SHA256SUMS.txt) 核对 Mac 和 Windows 文件；当前安装器统一在最新发布页下载。PowerShell 步骤见 [Windows 下载校验](docs/WINDOWS_INSTALL.md#下载与校验)。
 

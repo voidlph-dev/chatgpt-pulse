@@ -1,17 +1,10 @@
 # 0.18.2 音乐律动公开测试版
 
-本版提供 Mac 音乐版和 Windows 已验收的原始音乐安装器。历史 0.16.6 Release 保留供回退。
+> 历史记录：本页旧版安装包已撤下，不再提供下载。请前往 [最新版下载](https://github.com/voidlph-dev/chatgpt-pulse/releases/latest)。
+
+本版提供 Mac 音乐版和 Windows 已验收的原始音乐安装器。旧版安装包现已撤下。
 
 新增本机系统播放音频频谱、空闲人物律动和随机音乐话题。音频默认关闭，手动启用；不使用麦克风、不保存/上传声音、不调用额外模型。六种频谱与外观参数、最多 12 个命名方案、JSON 导入/复制分享在两端使用同一公共实现。工作、拖动、点击对话和勿扰优先，原有真实日志 Token 口径不变。
-
-| 资产 | 用途 |
-| --- | --- |
-| `ChatGPT-Pulse-0.18.2-mac-universal.dmg` | Mac 音乐版；包含 Apple Silicon/Intel，最低应用系统 13.3，采集需 14.2+ |
-| `ChatGPT-Pulse-0.18.2-mac-universal.zip` | 同一 Mac 应用的 ZIP 备份 |
-| [ChatGPT-Pulse-0.18.2-windows-x64-music-offline-setup.exe](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.2/ChatGPT-Pulse-0.18.2-windows-x64-music-offline-setup.exe) | Windows 默认完整离线安装器，原交付字节，不重新命名 |
-| [ChatGPT-Pulse-0.18.2-windows-x64-music-online-setup.exe](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.2/ChatGPT-Pulse-0.18.2-windows-x64-music-online-setup.exe) | Windows 较小联网替代包；缺失 WebView2 时需联网 |
-| `ChatGPT-Pulse-0.18.2-source.zip` | 选择性合并后的公共源码；不含用户数据、依赖及缓存 |
-| [SHA256SUMS.txt](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.2/SHA256SUMS.txt) | 上述资产和可交付报告的校验值 |
 
 Mac 临时签名、未公证；Windows 安装器未签名。不声称安全提示消失，不要求关闭系统安全功能。Windows 音乐最低 10 1703；既有安装器实测电脑为 Windows 11 25H2 x64、150% 缩放，不能扩写为 Windows 10/异机或全部缩放已实测。
 
