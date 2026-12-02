@@ -1,12 +1,12 @@
 # Windows 安装与音乐律动
 
-当前公开测试版：0.18.4 x64，修复音频开启时退出卡死。在线/离线安装器由 Windows 云端构建，原生退出与安装后回归范围见 `WINDOWS_EXIT_FIX_VALIDATION.json` 及 [修复说明](WINDOWS_EXIT_FIX_0.18.4.md)。原用户机器与 Windows 10 仍需复测。
+当前公开测试版：0.18.5 x64，修复音频开启时退出卡死。在线/离线安装器由 Windows 云端构建，原生退出与安装后回归范围见 `WINDOWS_EXIT_FIX_VALIDATION.json` 及 [修复说明](WINDOWS_EXIT_FIX_0.18.4.md)。原用户机器与 Windows 10 仍需复测。
 
 ## 下载与校验
 
-[ChatGPT-Pulse-0.18.4-windows-x64-music-offline-setup.exe](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.4-windows-x64-music-offline-setup.exe)
+[ChatGPT-Pulse-0.18.5-windows-x64-music-offline-setup.exe](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-windows-x64-music-offline-setup.exe)
 
-[ChatGPT-Pulse-0.18.4-windows-x64-music-online-setup.exe](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.4-windows-x64-music-online-setup.exe)
+[ChatGPT-Pulse-0.18.5-windows-x64-music-online-setup.exe](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-windows-x64-music-online-setup.exe)
 
 [SHA256SUMS.txt](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/SHA256SUMS.txt)
 
@@ -14,8 +14,8 @@
 
 ## 选择安装器
 
-- 默认完整离线版：`ChatGPT-Pulse-0.18.4-windows-x64-music-offline-setup.exe`，包含微软完整 WebView2 安装组件。
-- 小体积联网版：`ChatGPT-Pulse-0.18.4-windows-x64-music-online-setup.exe`，缺少 WebView2 时需从微软联网补齐。
+- 默认完整离线版：`ChatGPT-Pulse-0.18.5-windows-x64-music-offline-setup.exe`，包含微软完整 WebView2 安装组件。
+- 小体积联网版：`ChatGPT-Pulse-0.18.5-windows-x64-music-online-setup.exe`，缺少 WebView2 时需从微软联网补齐。
 
 两版主程序相同，只需安装一种。安装面向当前用户，无需 Node、Rust、Python、Visual Studio、额外 SQLite、FFmpeg 或音频驱动。已有 WebView2 时复用；离线仅指安装依赖，无兼容本地日志的云端 Work 仍不受支持。
 

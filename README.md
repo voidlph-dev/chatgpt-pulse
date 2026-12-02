@@ -51,19 +51,19 @@ Mac / Windows 桌面上的 Work / Codex 工作监测与角色悬浮窗。读取�
 
 新增系统播放音频频谱、确认空闲时的人物律动及音乐话题，默认关闭；不访问麦克风、不保存或上传音频。Mac 使用 Core Audio（采集需 14.2+），Windows 使用 WASAPI 回环（采集需 Windows 10 1703+）。提供六种频谱、条带对比度及可保存/分享的外观方案；工作和用户交互优先。
 
-Mac 0.18.5 修复新 Work 会话扫描竞态和大日志加载进度丢失。当前统一提供 Mac 0.18.5 与 Windows 0.18.4 安装器。Windows 0.18.4 修复开启音频时退出卡死，经过云端原生退出与安装后回归；用户原机器仍需复测。安装资产与两端验证范围见 [当前版本说明](docs/RELEASE_0.18.5.zh-CN.md)，功能见 [音乐律动](docs/MUSIC_REACTIVE.md) 和 [频谱工作室](docs/SPECTRUM_STUDIO.md)。
+Mac 0.18.5 修复新 Work 会话扫描竞态和大日志加载进度丢失。当前统一提供 Mac 0.18.5 与 Windows 0.18.5 安装器。Windows 0.18.5 修复开启音频时退出卡死，经过云端原生退出与安装后回归；用户原机器仍需复测。安装资产与两端验证范围见 [当前版本说明](docs/RELEASE_0.18.5.zh-CN.md)，功能见 [音乐律动](docs/MUSIC_REACTIVE.md) 和 [频谱工作室](docs/SPECTRUM_STUDIO.md)。
 
 本轮维护修复与实测范围见 [2026-10-29 检查记录](docs/MAC_REVIEW_20261029.md)。Mac 从 0.16.6 升级需重新设置偏好及音频权限，旧数据保留；当前音乐版用户沿用原设置。
 
 ## 安装与使用
 
-最新下载：**Mac 0.18.5 新会话发现修复 / Windows 0.18.4**：从 [GitHub Releases](https://github.com/voidlph-dev/chatgpt-pulse/releases/tag/v0.18.5) 下载适合你系统的安装包。
+最新下载：**Mac 0.18.5 新会话发现修复 / Windows 0.18.5**：从 [GitHub Releases](https://github.com/voidlph-dev/chatgpt-pulse/releases/tag/v0.18.5) 下载适合你系统的安装包。
 
 | 下载文件 | 用途 |
 |---|---|
 | [`ChatGPT-Pulse-0.18.5-mac-universal.dmg`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-mac-universal.dmg) | Mac 安装盘，打开后将应用拖到 Applications；包含 Apple Silicon 与 Intel，最低 macOS 13.3 |
-| [`ChatGPT-Pulse-0.18.4-windows-x64-music-offline-setup.exe`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.4-windows-x64-music-offline-setup.exe) | Windows 默认完整离线安装器，包含微软 WebView2 安装组件 |
-| [`ChatGPT-Pulse-0.18.4-windows-x64-music-online-setup.exe`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.4-windows-x64-music-online-setup.exe) | Windows 小体积联网版，缺少 WebView2 时需联网下载 |
+| [`ChatGPT-Pulse-0.18.5-windows-x64-music-offline-setup.exe`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-windows-x64-music-offline-setup.exe) | Windows 默认完整离线安装器，包含微软 WebView2 安装组件 |
+| [`ChatGPT-Pulse-0.18.5-windows-x64-music-online-setup.exe`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-windows-x64-music-online-setup.exe) | Windows 小体积联网版，缺少 WebView2 时需联网下载 |
 | [`ChatGPT-Pulse-0.18.5-source.zip`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/ChatGPT-Pulse-0.18.5-source.zip) | 两平台统一源码，不含开发工具、个人日志和数据库 |
 
 使用者无需 Node、Rust、Python 或开发服务器。Mac 步骤见 [Mac 安装说明](docs/MAC_INSTALL.md)，Windows 两个安装器任选其一，见 [Windows 使用说明](docs/WINDOWS_INSTALL.md)。Windows EXE 未签名，可能出现发布者未知提示；无需关闭系统安全功能。下载后可按 [`SHA256SUMS`](https://github.com/voidlph-dev/chatgpt-pulse/releases/download/v0.18.5/SHA256SUMS.txt) 核对 Mac 和 Windows 文件；当前安装器统一在最新发布页下载。PowerShell 步骤见 [Windows 下载校验](docs/WINDOWS_INSTALL.md#下载与校验)。
@@ -76,7 +76,7 @@ Mac 0.18.5 修复新 Work 会话扫描竞态和大日志加载进度丢失。当
 |---|---|
 | Apple Silicon Mac | 0.18.2 本机验收范围见 [Mac 验收说明](docs/MAC_ACCEPTANCE.md) |
 | Intel Mac | 已生成通用二进制中的 Intel 架构；尚无 Intel 实机验收 |
-| Windows x64 | 0.18.4 经过云端 Windows x64 原生退出与安装后回归；原用户机器、Windows 10、异机与真实音乐/设备组合仍待复测，见 [退出修复说明](docs/WINDOWS_EXIT_FIX_0.18.4.md) |
+| Windows x64 | 0.18.5 经过云端 Windows x64 原生退出与安装后回归；原用户机器、Windows 10、异机与真实音乐/设备组合仍待复测，见 [退出修复说明](docs/WINDOWS_EXIT_FIX_0.18.4.md) |
 | Chrome / 普通聊天 | 暂不支持 |
 
 Mac 包使用临时签名，尚未完成 Apple Developer ID 签名与公证。本阶段不购买签名或公证服务，提供明确标注未公证的测试包；其他 Mac 下载后可能出现系统安全提示，仍需异机测试，参见 [发布清单](docs/RELEASE.md)。不能保证所有系统版本、日志格式或电脑都可用。
